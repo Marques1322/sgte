@@ -1,8 +1,10 @@
 import { z } from 'zod';
-import type { Tables } from '@/integrations/supabase/types';
+import type { Json } from '@/integrations/supabase/types';
 import { diaDaSemana, diaPorExtenso, lerConteudo, mesPorExtenso, separarNomes, somarDias, type AditamentoRow, type LinhaEscala } from './aditamento';
 
-export type PernoiteRow = Tables<'pernoites'>;
+/** Linha da tabela pernoites (definida aqui para não depender dos tipos gerados do banco). */
+export type PernoiteRow = { id: string; unit_id: string; data: string; conteudo: Json; created_by: string; created_at: string; updated_at: string };
+export const MIGRACAO_PERNOITES = '0008_pernoites';
 
 /** Dias da semana como escritos no pernoite (com acento em SÁBADO, como no modelo). */
 const SEMANA_PERNOITE = ['DOMINGO', 'SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'QUARTA-FEIRA', 'QUINTA-FEIRA', 'SEXTA-FEIRA', 'SÁBADO'] as const;

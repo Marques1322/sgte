@@ -117,6 +117,11 @@ function PernoiteConteudo({ workspace }: { workspace: Workspace }) {
     setErro('');
     try {
       const entrada = pernoiteSchema.parse({ id: form.id, data: form.data, conteudo: form.conteudo });
+      if (dados.pendente) {
+        const arquivo = await baixar({ data: entrada.data, conteudo: entrada.conteudo });
+        toast.success(`PDF baixado: ${arquivo} (não salvo: banco pendente)`);
+        return;
+      }
       const salvo = await savePernoite({ data: entrada });
       await cache.invalidateQueries({ queryKey: ['pernoites'] });
       setForm(f => ({ ...f, id: salvo.id }));
@@ -157,6 +162,11 @@ function PernoiteConteudo({ workspace }: { workspace: Workspace }) {
             <p className="mt-1 text-xs text-muted-foreground">{form.origem}</p>
             {erro && <p role="alert" className="mt-3 text-sm text-destructive">{erro}</p>}
           </section>
+
+          {dados.pendente && <section role="status" className="rounded-md border border-[var(--warning)] bg-[var(--warning-soft)] p-4 text-sm">
+            <p className="font-semibold">Falta criar a tabela de pernoites no banco.</p>
+            <p className="mt-1">{dados.pendente} Enquanto isso, dá para montar e baixar o PDF, mas ele não fica salvo no histórico.</p>
+          </section>}
 
           {grupos.map(g => (
             <section key={g.titulo} className="panel p-4">
