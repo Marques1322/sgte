@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS pernoites_unit_data ON public.pernoites(unit_id, data DESC);
