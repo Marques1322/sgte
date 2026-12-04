@@ -331,6 +331,151 @@ export type Database = {
           },
         ]
       }
+      ficha_disciplinar_registros: {
+        Row: {
+          boletim: string
+          created_at: string
+          created_by: string
+          data_fato: string
+          descricao: string
+          dias: number | null
+          fatd_document_id: string | null
+          id: string
+          militar_id: string
+          tipo: string
+          unit_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          boletim?: string
+          created_at?: string
+          created_by: string
+          data_fato: string
+          descricao: string
+          dias?: number | null
+          fatd_document_id?: string | null
+          id?: string
+          militar_id: string
+          tipo: string
+          unit_id: string
+          updated_at?: string
+        }
+        Update: {
+          boletim?: string
+          created_at?: string
+          created_by?: string
+          data_fato?: string
+          descricao?: string
+          dias?: number | null
+          fatd_document_id?: string | null
+          id?: string
+          militar_id?: string
+          tipo?: string
+          unit_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ficha_disciplinar_registros_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ficha_disciplinar_registros_fatd_document_id_fkey"
+            columns: ["fatd_document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ficha_disciplinar_registros_militar_id_fkey"
+            columns: ["militar_id"]
+            isOneToOne: false
+            referencedRelation: "militares"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ficha_disciplinar_registros_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      militares: {
+        Row: {
+          ativo: boolean
+          comportamento: string
+          created_at: string
+          created_by: string
+          data_praca: string | null
+          graduacao: string
+          id: string
+          identidade: string
+          nome_completo: string
+          nome_guerra: string
+          numero: string
+          observacoes: string
+          subunidade: string
+          unit_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          comportamento?: string
+          created_at?: string
+          created_by: string
+          data_praca?: string | null
+          graduacao: string
+          id?: string
+          identidade?: string
+          nome_completo: string
+          nome_guerra: string
+          numero?: string
+          observacoes?: string
+          subunidade?: string
+          unit_id: string
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          comportamento?: string
+          created_at?: string
+          created_by?: string
+          data_praca?: string | null
+          graduacao?: string
+          id?: string
+          identidade?: string
+          nome_completo?: string
+          nome_guerra?: string
+          numero?: string
+          observacoes?: string
+          subunidade?: string
+          unit_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "militares_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "militares_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           created_at: string

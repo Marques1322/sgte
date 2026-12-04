@@ -29,6 +29,13 @@
       "when": 1796342400000,
       "tag": "0003_ficha_disciplinar_cb_sd",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796350696624,
+      "tag": "0004_apply_ficha_disciplinar_cb_sd",
+      "breakpoints": true
     }
   ]
 }
