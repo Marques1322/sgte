@@ -2,10 +2,10 @@ import {createFileRoute} from '@tanstack/react-router';
 import {useSuspenseQuery} from '@tanstack/react-query';
 import {FatdModule} from '@/features/workspace/fatd-module';
 import {workspaceOptions} from '@/features/workspace/queries';
-import {pageHead} from '@/features/workspace/meta';
+import {moduleHead} from '@/features/workspace/modules';
 
 export const Route=createFileRoute('/_authenticated/fatd')({
-  head:()=>pageHead('FATD','Controle das etapas e prazos de procedimentos disciplinares.'),
+  head:()=>moduleHead('fatd'),
   loader:({context})=>context.queryClient.ensureQueryData(workspaceOptions),
   component:Page,
 });

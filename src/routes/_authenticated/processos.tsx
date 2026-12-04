@@ -1,2 +1,16 @@
-import {createFileRoute} from '@tanstack/react-router';import {useSuspenseQuery} from '@tanstack/react-query';import {workspaceOptions} from '@/features/workspace/queries';import {PlannedModule} from '@/features/workspace/planned-module';import {pageHead} from '@/features/workspace/meta';
-export const Route=createFileRoute('/_authenticated/processos')({head:()=>pageHead('Processos Administrativos','Acompanhamento de processos.'),loader:({context})=>context.queryClient.ensureQueryData(workspaceOptions),component:()=>{const {data}=useSuspenseQuery(workspaceOptions);return <PlannedModule workspace={data} title="Processos Administrativos" description="Gestão específica de processos administrativos."/>}});
+import {createFileRoute} from '@tanstack/react-router';
+import {useSuspenseQuery} from '@tanstack/react-query';
+import {workspaceOptions} from '@/features/workspace/queries';
+import {PlannedModule} from '@/features/workspace/planned-module';
+import {moduleHead} from '@/features/workspace/modules';
+
+export const Route=createFileRoute('/_authenticated/processos')({
+  head:()=>moduleHead('processos'),
+  loader:({context})=>context.queryClient.ensureQueryData(workspaceOptions),
+  component:Page,
+});
+
+function Page(){
+  const {data}=useSuspenseQuery(workspaceOptions);
+  return <PlannedModule workspace={data} moduleKey="processos"/>;
+}

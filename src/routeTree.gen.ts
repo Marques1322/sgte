@@ -20,6 +20,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedDiexRouteImport } from './routes/_authenticated/diex'
 import { Route as AuthenticatedDocumentosRouteImport } from './routes/_authenticated/documentos'
 import { Route as AuthenticatedFatdRouteImport } from './routes/_authenticated/fatd'
+import { Route as AuthenticatedFichaDisciplinarRouteImport } from './routes/_authenticated/ficha-disciplinar'
 import { Route as AuthenticatedNotasRouteImport } from './routes/_authenticated/notas'
 import { Route as AuthenticatedOficiosRouteImport } from './routes/_authenticated/oficios'
 import { Route as AuthenticatedPartesRouteImport } from './routes/_authenticated/partes'
@@ -85,6 +86,12 @@ const AuthenticatedFatdRoute = AuthenticatedFatdRouteImport.update({
   path: '/fatd',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedFichaDisciplinarRoute =
+  AuthenticatedFichaDisciplinarRouteImport.update({
+    id: '/ficha-disciplinar',
+    path: '/ficha-disciplinar',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedNotasRoute = AuthenticatedNotasRouteImport.update({
   id: '/notas',
   path: '/notas',
@@ -145,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/diex': typeof AuthenticatedDiexRoute
   '/documentos': typeof AuthenticatedDocumentosRouteWithChildren
   '/fatd': typeof AuthenticatedFatdRoute
+  '/ficha-disciplinar': typeof AuthenticatedFichaDisciplinarRoute
   '/notas': typeof AuthenticatedNotasRoute
   '/oficios': typeof AuthenticatedOficiosRoute
   '/partes': typeof AuthenticatedPartesRoute
@@ -166,6 +174,7 @@ export interface FileRoutesByTo {
   '/diex': typeof AuthenticatedDiexRoute
   '/documentos': typeof AuthenticatedDocumentosRouteWithChildren
   '/fatd': typeof AuthenticatedFatdRoute
+  '/ficha-disciplinar': typeof AuthenticatedFichaDisciplinarRoute
   '/notas': typeof AuthenticatedNotasRoute
   '/oficios': typeof AuthenticatedOficiosRoute
   '/partes': typeof AuthenticatedPartesRoute
@@ -189,6 +198,7 @@ export interface FileRoutesById {
   '/_authenticated/diex': typeof AuthenticatedDiexRoute
   '/_authenticated/documentos': typeof AuthenticatedDocumentosRouteWithChildren
   '/_authenticated/fatd': typeof AuthenticatedFatdRoute
+  '/_authenticated/ficha-disciplinar': typeof AuthenticatedFichaDisciplinarRoute
   '/_authenticated/notas': typeof AuthenticatedNotasRoute
   '/_authenticated/oficios': typeof AuthenticatedOficiosRoute
   '/_authenticated/partes': typeof AuthenticatedPartesRoute
@@ -212,6 +222,7 @@ export interface FileRouteTypes {
     | '/diex'
     | '/documentos'
     | '/fatd'
+    | '/ficha-disciplinar'
     | '/notas'
     | '/oficios'
     | '/partes'
@@ -233,6 +244,7 @@ export interface FileRouteTypes {
     | '/diex'
     | '/documentos'
     | '/fatd'
+    | '/ficha-disciplinar'
     | '/notas'
     | '/oficios'
     | '/partes'
@@ -255,6 +267,7 @@ export interface FileRouteTypes {
     | '/_authenticated/diex'
     | '/_authenticated/documentos'
     | '/_authenticated/fatd'
+    | '/_authenticated/ficha-disciplinar'
     | '/_authenticated/notas'
     | '/_authenticated/oficios'
     | '/_authenticated/partes'
@@ -352,6 +365,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFatdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/ficha-disciplinar': {
+      id: '/_authenticated/ficha-disciplinar'
+      path: '/ficha-disciplinar'
+      fullPath: '/ficha-disciplinar'
+      preLoaderRoute: typeof AuthenticatedFichaDisciplinarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/notas': {
       id: '/_authenticated/notas'
       path: '/notas'
@@ -442,6 +462,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDiexRoute: typeof AuthenticatedDiexRoute
   AuthenticatedDocumentosRoute: typeof AuthenticatedDocumentosRouteWithChildren
   AuthenticatedFatdRoute: typeof AuthenticatedFatdRoute
+  AuthenticatedFichaDisciplinarRoute: typeof AuthenticatedFichaDisciplinarRoute
   AuthenticatedNotasRoute: typeof AuthenticatedNotasRoute
   AuthenticatedOficiosRoute: typeof AuthenticatedOficiosRoute
   AuthenticatedPartesRoute: typeof AuthenticatedPartesRoute
@@ -459,6 +480,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDiexRoute: AuthenticatedDiexRoute,
   AuthenticatedDocumentosRoute: AuthenticatedDocumentosRouteWithChildren,
   AuthenticatedFatdRoute: AuthenticatedFatdRoute,
+  AuthenticatedFichaDisciplinarRoute: AuthenticatedFichaDisciplinarRoute,
   AuthenticatedNotasRoute: AuthenticatedNotasRoute,
   AuthenticatedOficiosRoute: AuthenticatedOficiosRoute,
   AuthenticatedPartesRoute: AuthenticatedPartesRoute,

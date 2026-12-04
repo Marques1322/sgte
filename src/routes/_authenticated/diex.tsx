@@ -1,2 +1,16 @@
-import {createFileRoute} from '@tanstack/react-router';import {useSuspenseQuery} from '@tanstack/react-query';import {workspaceOptions} from '@/features/workspace/queries';import {PlannedModule} from '@/features/workspace/planned-module';import {pageHead} from '@/features/workspace/meta';
-export const Route=createFileRoute('/_authenticated/diex')({head:()=>pageHead('DIEx','Expedientes internos por unidade.'),loader:({context})=>context.queryClient.ensureQueryData(workspaceOptions),component:()=>{const {data}=useSuspenseQuery(workspaceOptions);return <PlannedModule workspace={data} title="DIEx" description="Gestão específica de DIEx."/>}});
+import {createFileRoute} from '@tanstack/react-router';
+import {useSuspenseQuery} from '@tanstack/react-query';
+import {workspaceOptions} from '@/features/workspace/queries';
+import {PlannedModule} from '@/features/workspace/planned-module';
+import {moduleHead} from '@/features/workspace/modules';
+
+export const Route=createFileRoute('/_authenticated/diex')({
+  head:()=>moduleHead('diex'),
+  loader:({context})=>context.queryClient.ensureQueryData(workspaceOptions),
+  component:Page,
+});
+
+function Page(){
+  const {data}=useSuspenseQuery(workspaceOptions);
+  return <PlannedModule workspace={data} moduleKey="diex"/>;
+}
