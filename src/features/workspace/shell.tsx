@@ -8,7 +8,7 @@ import {useAccount} from './auth-context';
 import type {Workspace} from './queries';
 import {roleLabels} from './domain';
 import {modules,moduleGroups,activeModule} from './modules';
-export function Emblem(){return <div className="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 52" fill="none"><path d="M5 5L22 1L39 5V25C39 37 30 45 22 50C14 45 5 37 5 25V5Z" stroke="currentColor" strokeWidth="1.7"/><path d="M12 21L22 15L32 21M12 28L22 22L32 28M12 35L22 29L32 35" stroke="currentColor" strokeWidth="2"/><path d="M17 10H27" stroke="currentColor" strokeWidth="1.5"/></svg></div>}
+export function Emblem(){return <div className="brand-mark" aria-hidden="true"><img src="/emblema-jaguar.png" alt="" draggable={false}/></div>}
 const COLLAPSE_KEY='sgte:menu-recolhido';
 function readCollapsed(){try{return localStorage.getItem(COLLAPSE_KEY)==='1';}catch{return false;}}
 function saveCollapsed(value:boolean){try{localStorage.setItem(COLLAPSE_KEY,value?'1':'0');}catch{/* armazenamento indisponível */}}
