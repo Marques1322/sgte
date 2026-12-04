@@ -25,6 +25,7 @@ import { Route as AuthenticatedFichaDisciplinarRouteImport } from './routes/_aut
 import { Route as AuthenticatedNotasRouteImport } from './routes/_authenticated/notas'
 import { Route as AuthenticatedOficiosRouteImport } from './routes/_authenticated/oficios'
 import { Route as AuthenticatedPartesRouteImport } from './routes/_authenticated/partes'
+import { Route as AuthenticatedPernoiteRouteImport } from './routes/_authenticated/pernoite'
 import { Route as AuthenticatedProcessosRouteImport } from './routes/_authenticated/processos'
 import { Route as AuthenticatedRelatoriosRouteImport } from './routes/_authenticated/relatorios'
 import { Route as AuthenticatedSindicanciasRouteImport } from './routes/_authenticated/sindicancias'
@@ -113,6 +114,11 @@ const AuthenticatedPartesRoute = AuthenticatedPartesRouteImport.update({
   path: '/partes',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPernoiteRoute = AuthenticatedPernoiteRouteImport.update({
+  id: '/pernoite',
+  path: '/pernoite',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedProcessosRoute = AuthenticatedProcessosRouteImport.update({
   id: '/processos',
   path: '/processos',
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/notas': typeof AuthenticatedNotasRoute
   '/oficios': typeof AuthenticatedOficiosRoute
   '/partes': typeof AuthenticatedPartesRoute
+  '/pernoite': typeof AuthenticatedPernoiteRoute
   '/processos': typeof AuthenticatedProcessosRoute
   '/relatorios': typeof AuthenticatedRelatoriosRoute
   '/sindicancias': typeof AuthenticatedSindicanciasRoute
@@ -186,6 +193,7 @@ export interface FileRoutesByTo {
   '/notas': typeof AuthenticatedNotasRoute
   '/oficios': typeof AuthenticatedOficiosRoute
   '/partes': typeof AuthenticatedPartesRoute
+  '/pernoite': typeof AuthenticatedPernoiteRoute
   '/processos': typeof AuthenticatedProcessosRoute
   '/relatorios': typeof AuthenticatedRelatoriosRoute
   '/sindicancias': typeof AuthenticatedSindicanciasRoute
@@ -211,6 +219,7 @@ export interface FileRoutesById {
   '/_authenticated/notas': typeof AuthenticatedNotasRoute
   '/_authenticated/oficios': typeof AuthenticatedOficiosRoute
   '/_authenticated/partes': typeof AuthenticatedPartesRoute
+  '/_authenticated/pernoite': typeof AuthenticatedPernoiteRoute
   '/_authenticated/processos': typeof AuthenticatedProcessosRoute
   '/_authenticated/relatorios': typeof AuthenticatedRelatoriosRoute
   '/_authenticated/sindicancias': typeof AuthenticatedSindicanciasRoute
@@ -236,6 +245,7 @@ export interface FileRouteTypes {
     | '/notas'
     | '/oficios'
     | '/partes'
+    | '/pernoite'
     | '/processos'
     | '/relatorios'
     | '/sindicancias'
@@ -259,6 +269,7 @@ export interface FileRouteTypes {
     | '/notas'
     | '/oficios'
     | '/partes'
+    | '/pernoite'
     | '/processos'
     | '/relatorios'
     | '/sindicancias'
@@ -283,6 +294,7 @@ export interface FileRouteTypes {
     | '/_authenticated/notas'
     | '/_authenticated/oficios'
     | '/_authenticated/partes'
+    | '/_authenticated/pernoite'
     | '/_authenticated/processos'
     | '/_authenticated/relatorios'
     | '/_authenticated/sindicancias'
@@ -412,6 +424,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPartesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/pernoite': {
+      id: '/_authenticated/pernoite'
+      path: '/pernoite'
+      fullPath: '/pernoite'
+      preLoaderRoute: typeof AuthenticatedPernoiteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/processos': {
       id: '/_authenticated/processos'
       path: '/processos'
@@ -486,6 +505,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedNotasRoute: typeof AuthenticatedNotasRoute
   AuthenticatedOficiosRoute: typeof AuthenticatedOficiosRoute
   AuthenticatedPartesRoute: typeof AuthenticatedPartesRoute
+  AuthenticatedPernoiteRoute: typeof AuthenticatedPernoiteRoute
   AuthenticatedProcessosRoute: typeof AuthenticatedProcessosRoute
   AuthenticatedRelatoriosRoute: typeof AuthenticatedRelatoriosRoute
   AuthenticatedSindicanciasRoute: typeof AuthenticatedSindicanciasRoute
@@ -505,6 +525,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedNotasRoute: AuthenticatedNotasRoute,
   AuthenticatedOficiosRoute: AuthenticatedOficiosRoute,
   AuthenticatedPartesRoute: AuthenticatedPartesRoute,
+  AuthenticatedPernoiteRoute: AuthenticatedPernoiteRoute,
   AuthenticatedProcessosRoute: AuthenticatedProcessosRoute,
   AuthenticatedRelatoriosRoute: AuthenticatedRelatoriosRoute,
   AuthenticatedSindicanciasRoute: AuthenticatedSindicanciasRoute,

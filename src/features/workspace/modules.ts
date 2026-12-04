@@ -1,8 +1,8 @@
-import {LayoutDashboard,Files,FileText,ClipboardList,Send,Mail,Scale,BookOpen,FolderArchive,CalendarDays,ChartNoAxesCombined,Users,Settings,IdCard,ScrollText,type LucideIcon} from 'lucide-react';
+import {LayoutDashboard,Files,FileText,ClipboardList,Send,Mail,Scale,BookOpen,FolderArchive,CalendarDays,ChartNoAxesCombined,Users,Settings,IdCard,ScrollText,BedDouble,type LucideIcon} from 'lucide-react';
 import {pageHead} from './meta';
 
 export type ModuleGroup = 'principal'|'acompanhamento'|'administracao';
-export type ModuleKey = 'dashboard'|'fatd'|'ficha-disciplinar'|'aditamento'|'notas'|'partes'|'diex'|'oficios'|'sindicancias'|'boletins'|'processos'|'agenda'|'relatorios'|'usuarios'|'configuracoes';
+export type ModuleKey = 'dashboard'|'fatd'|'ficha-disciplinar'|'aditamento'|'pernoite'|'notas'|'partes'|'diex'|'oficios'|'sindicancias'|'boletins'|'processos'|'agenda'|'relatorios'|'usuarios'|'configuracoes';
 export type ModulePath = `/${ModuleKey}`;
 
 export type AppModule = {
@@ -17,12 +17,13 @@ export type AppModule = {
   description: string;
 };
 
-/** Cadastro único dos 15 módulos: menu lateral, cabeçalhos e páginas leem daqui. */
+/** Cadastro único dos 16 módulos: menu lateral, cabeçalhos e páginas leem daqui. */
 export const modules: readonly AppModule[] = [
   {key:'dashboard',label:'Dashboard',path:'/dashboard',icon:LayoutDashboard,group:'principal',summary:'Indicadores e acompanhamento dos documentos da unidade.',description:'Visão geral dos documentos e prazos da sua unidade.'},
   {key:'fatd',label:'FATD',path:'/fatd',icon:ClipboardList,group:'principal',summary:'Controle das etapas e prazos de procedimentos disciplinares.',description:'Etapas e prazos dos Formulários de Apuração de Transgressão Disciplinar.'},
   {key:'ficha-disciplinar',label:'Ficha Disciplinar',path:'/ficha-disciplinar',icon:IdCard,group:'principal',summary:'Ficha disciplinar de cabos e soldados.',description:'Comportamento, punições, elogios e recompensas dos cabos e soldados da unidade.'},
   {key:'aditamento',label:'Aditamento',path:'/aditamento',icon:ScrollText,group:'principal',summary:'Aditamento ao Boletim Interno da 1ª Cia em PDF.',description:'Monte a escala de serviço com os nomes dos militares e gere o aditamento em PDF no padrão da 1ª Cia.'},
+  {key:'pernoite',label:'Pernoite',path:'/pernoite',icon:BedDouble,group:'principal',summary:'Pernoite diário da 1ª Cia em PDF.',description:'Pernoite do dia montado com a escala do aditamento e os punidos da ficha disciplinar.'},
   {key:'notas',label:'Notas',path:'/notas',icon:FileText,group:'principal',summary:'Cadastro de notas da unidade.',description:'Gestão específica de notas administrativas.'},
   {key:'partes',label:'Partes',path:'/partes',icon:Files,group:'principal',summary:'Registro de partes militares.',description:'Registro e acompanhamento de partes.'},
   {key:'diex',label:'DIEx',path:'/diex',icon:Send,group:'principal',summary:'Expedientes internos por unidade.',description:'Gestão específica de DIEx.'},
