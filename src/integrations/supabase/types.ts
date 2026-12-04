@@ -25,6 +25,7 @@ export type Database = {
           old_data: Json | null
           unit_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -77,6 +78,7 @@ export type Database = {
           title: string
           unit_id: string
         }
+        ComputedFields: never
         Insert: {
           document_id: string
           due_date: string
@@ -117,6 +119,7 @@ export type Database = {
           id: string
           unit_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -162,6 +165,7 @@ export type Database = {
           code: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           name: string
@@ -193,6 +197,7 @@ export type Database = {
           unit_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           completed_date?: string | null
           control_number: string
@@ -277,6 +282,7 @@ export type Database = {
           unit_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           completed_date?: string | null
           created_at?: string
@@ -325,149 +331,6 @@ export type Database = {
           },
         ]
       }
-      ficha_disciplinar_registros: {
-        Row: {
-          boletim: string
-          created_at: string
-          created_by: string
-          data_fato: string
-          descricao: string
-          dias: number | null
-          fatd_document_id: string | null
-          id: string
-          militar_id: string
-          tipo: string
-          unit_id: string
-          updated_at: string
-        }
-        Insert: {
-          boletim?: string
-          created_at?: string
-          created_by: string
-          data_fato: string
-          descricao: string
-          dias?: number | null
-          fatd_document_id?: string | null
-          id?: string
-          militar_id: string
-          tipo: string
-          unit_id: string
-          updated_at?: string
-        }
-        Update: {
-          boletim?: string
-          created_at?: string
-          created_by?: string
-          data_fato?: string
-          descricao?: string
-          dias?: number | null
-          fatd_document_id?: string | null
-          id?: string
-          militar_id?: string
-          tipo?: string
-          unit_id?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "ficha_disciplinar_registros_created_by_fkey"
-            columns: ["created_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "ficha_disciplinar_registros_fatd_document_id_fkey"
-            columns: ["fatd_document_id"]
-            isOneToOne: false
-            referencedRelation: "documents"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "ficha_disciplinar_registros_militar_id_fkey"
-            columns: ["militar_id"]
-            isOneToOne: false
-            referencedRelation: "militares"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "ficha_disciplinar_registros_unit_id_fkey"
-            columns: ["unit_id"]
-            isOneToOne: false
-            referencedRelation: "units"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      militares: {
-        Row: {
-          ativo: boolean
-          comportamento: string
-          created_at: string
-          created_by: string
-          data_praca: string | null
-          graduacao: string
-          id: string
-          identidade: string
-          nome_completo: string
-          nome_guerra: string
-          numero: string
-          observacoes: string
-          subunidade: string
-          unit_id: string
-          updated_at: string
-        }
-        Insert: {
-          ativo?: boolean
-          comportamento?: string
-          created_at?: string
-          created_by: string
-          data_praca?: string | null
-          graduacao: string
-          id?: string
-          identidade?: string
-          nome_completo: string
-          nome_guerra: string
-          numero?: string
-          observacoes?: string
-          subunidade?: string
-          unit_id: string
-          updated_at?: string
-        }
-        Update: {
-          ativo?: boolean
-          comportamento?: string
-          created_at?: string
-          created_by?: string
-          data_praca?: string | null
-          graduacao?: string
-          id?: string
-          identidade?: string
-          nome_completo?: string
-          nome_guerra?: string
-          numero?: string
-          observacoes?: string
-          subunidade?: string
-          unit_id?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "militares_created_by_fkey"
-            columns: ["created_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "militares_unit_id_fkey"
-            columns: ["unit_id"]
-            isOneToOne: false
-            referencedRelation: "units"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       notifications: {
         Row: {
           created_at: string
@@ -477,6 +340,7 @@ export type Database = {
           unit_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -518,6 +382,7 @@ export type Database = {
           id: string
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -552,6 +417,7 @@ export type Database = {
           title: string
           unit_id: string
         }
+        ComputedFields: never
         Insert: {
           assignee_id?: string | null
           completed?: boolean
@@ -600,6 +466,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -619,6 +486,7 @@ export type Database = {
           unit_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -658,7 +526,7 @@ export type Database = {
         Returns: boolean
       }
       initialize_unit: { Args: { unit_name: string }; Returns: string }
-      my_unit: { Args: never; Returns: string }
+      my_unit: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       app_role: "administrador" | "chefe" | "operador" | "consulta"
