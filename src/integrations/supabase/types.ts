@@ -577,52 +577,6 @@ export type Database = {
           },
         ]
       }
-      pernoites: {
-        Row: {
-          conteudo: NonNullable<Json>
-          created_at: string
-          created_by: string
-          data: string
-          id: string
-          unit_id: string
-          updated_at: string
-        }
-        ComputedFields: never
-        Insert: {
-          conteudo?: NonNullable<Json>
-          created_at?: string
-          created_by: string
-          data: string
-          id?: string
-          unit_id: string
-          updated_at?: string
-        }
-        Update: {
-          conteudo?: NonNullable<Json>
-          created_at?: string
-          created_by?: string
-          data?: string
-          id?: string
-          unit_id?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "pernoites_created_by_fkey"
-            columns: ["created_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pernoites_unit_id_fkey"
-            columns: ["unit_id"]
-            isOneToOne: false
-            referencedRelation: "units"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       profiles: {
         Row: {
           created_at: string
