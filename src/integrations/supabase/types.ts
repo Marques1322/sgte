@@ -337,6 +337,7 @@ export type Database = {
           created_at: string
           created_by: string
           data_fato: string
+          data_fim: string | null
           descricao: string
           dias: number | null
           fatd_document_id: string | null
@@ -352,6 +353,7 @@ export type Database = {
           created_at?: string
           created_by: string
           data_fato: string
+          data_fim?: string | null
           descricao: string
           dias?: number | null
           fatd_document_id?: string | null
@@ -366,6 +368,7 @@ export type Database = {
           created_at?: string
           created_by?: string
           data_fato?: string
+          data_fim?: string | null
           descricao?: string
           dias?: number | null
           fatd_document_id?: string | null
@@ -413,6 +416,7 @@ export type Database = {
           created_at: string
           created_by: string
           data_praca: string | null
+          foto_path: string | null
           graduacao: string
           id: string
           identidade: string
@@ -431,6 +435,7 @@ export type Database = {
           created_at?: string
           created_by: string
           data_praca?: string | null
+          foto_path?: string | null
           graduacao: string
           id?: string
           identidade?: string
@@ -448,6 +453,7 @@ export type Database = {
           created_at?: string
           created_by?: string
           data_praca?: string | null
+          foto_path?: string | null
           graduacao?: string
           id?: string
           identidade?: string
