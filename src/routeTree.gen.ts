@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAditamentoRouteImport } from './routes/_authenticated/aditamento'
 import { Route as AuthenticatedAgendaRouteImport } from './routes/_authenticated/agenda'
 import { Route as AuthenticatedBoletinsRouteImport } from './routes/_authenticated/boletins'
 import { Route as AuthenticatedConfiguracoesRouteImport } from './routes/_authenticated/configuracoes'
@@ -49,6 +50,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAditamentoRoute = AuthenticatedAditamentoRouteImport.update({
+  id: '/aditamento',
+  path: '/aditamento',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAgendaRoute = AuthenticatedAgendaRouteImport.update({
   id: '/agenda',
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/aditamento': typeof AuthenticatedAditamentoRoute
   '/agenda': typeof AuthenticatedAgendaRoute
   '/boletins': typeof AuthenticatedBoletinsRoute
   '/configuracoes': typeof AuthenticatedConfiguracoesRoute
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/aditamento': typeof AuthenticatedAditamentoRoute
   '/agenda': typeof AuthenticatedAgendaRoute
   '/boletins': typeof AuthenticatedBoletinsRoute
   '/configuracoes': typeof AuthenticatedConfiguracoesRoute
@@ -191,6 +199,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/aditamento': typeof AuthenticatedAditamentoRoute
   '/_authenticated/agenda': typeof AuthenticatedAgendaRoute
   '/_authenticated/boletins': typeof AuthenticatedBoletinsRoute
   '/_authenticated/configuracoes': typeof AuthenticatedConfiguracoesRoute
@@ -215,6 +224,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/aditamento'
     | '/agenda'
     | '/boletins'
     | '/configuracoes'
@@ -237,6 +247,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/aditamento'
     | '/agenda'
     | '/boletins'
     | '/configuracoes'
@@ -260,6 +271,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/aditamento'
     | '/_authenticated/agenda'
     | '/_authenticated/boletins'
     | '/_authenticated/configuracoes'
@@ -315,6 +327,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/aditamento': {
+      id: '/_authenticated/aditamento'
+      path: '/aditamento'
+      fullPath: '/aditamento'
+      preLoaderRoute: typeof AuthenticatedAditamentoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/agenda': {
       id: '/_authenticated/agenda'
@@ -455,6 +474,7 @@ const AuthenticatedDocumentosRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAditamentoRoute: typeof AuthenticatedAditamentoRoute
   AuthenticatedAgendaRoute: typeof AuthenticatedAgendaRoute
   AuthenticatedBoletinsRoute: typeof AuthenticatedBoletinsRoute
   AuthenticatedConfiguracoesRoute: typeof AuthenticatedConfiguracoesRoute
@@ -473,6 +493,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAditamentoRoute: AuthenticatedAditamentoRoute,
   AuthenticatedAgendaRoute: AuthenticatedAgendaRoute,
   AuthenticatedBoletinsRoute: AuthenticatedBoletinsRoute,
   AuthenticatedConfiguracoesRoute: AuthenticatedConfiguracoesRoute,
