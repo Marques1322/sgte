@@ -183,14 +183,10 @@ function PernoiteConteudo({ workspace }: { workspace: Workspace }) {
             </section>
           ))}
 
-          <section className="panel grid gap-4 p-4 sm:grid-cols-3">
+          <section className="panel grid gap-4 p-4 sm:grid-cols-2">
             <div className="rounded-md border border-border bg-secondary/40 p-3">
               <p className="text-xs text-muted-foreground">Total</p>
               <p className="text-2xl font-bold">{totalPernoite(c)}</p>
-            </div>
-            <div className="form-field">
-              <label htmlFor="pern-ev">Estado efetivo – Soldados EV</label>
-              <input id="pern-ev" type="number" min={0} className="field" value={c.soldadosEv} disabled={!editable} onChange={e => set({ soldadosEv: Number(e.target.value) || 0 })}/>
             </div>
             <div className="grid gap-2">
               <div className="form-field">

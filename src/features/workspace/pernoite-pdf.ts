@@ -1,174 +1,163 @@
 import { jsPDF } from 'jspdf';
 import { dataPernoite, linhasPernoite, nomeArquivoPernoite, quantidade, tituloPernoite, totalPernoite, type ConteudoPernoite } from './pernoite';
 
-// A4 retrato com as margens da planilha (esq./dir. 0,25", sup. 0,75").
-const ESQ = 6.35;
-const TOPO = 19;
-const LARGURA = 210 - ESQ * 2;
-// Larguras das colunas A..G na planilha (em caracteres), convertidas para proporção da página.
-const PESOS = [12.57, 9.43, 18.14, 13.71, 11.29, 17.29, 6.14];
-const SOMA = PESOS.reduce((a, b) => a + b, 0);
-const COL = PESOS.map(p => (p / SOMA) * LARGURA);
-const X = COL.reduce<number[]>((xs, w, i) => [...xs, (xs[i] ?? ESQ) + w], [ESQ]);
-const PT = 0.3528; // mm por ponto
-const FINA = 0.2;
-const MEDIA = 0.5;
+// Medidas tiradas do pernoite impresso da planilha da 1ª Cia (A4 retrato, em mm).
+// Colunas: A (rótulo) | B (tipo) | C (nomes, C..F mesclado) | D (quantidade).
+const X = [6.6, 33, 53.1, 179.2, 193] as const;
+const TOPO = 24.3;
+const LINHA = 5.15; // altura padrão de uma linha da planilha
+const FINA = 0.3;
+const GROSSA = 0.7;
+// Helvetica 8,4 pt ocupa a mesma largura que o Calibri 10 da planilha.
+const FONTE = 8.4;
+const ENTRELINHA = FONTE * 0.3528 * 1.2;
 
-type Opcoes = { negrito?: boolean; alinhamento?: 'left' | 'center'; bordas?: string; espessura?: number };
+type Opcoes = { negrito?: boolean; alinhamento?: 'left' | 'center' };
 
 /** Monta o PDF do pernoite no layout da planilha da 1ª Cia. */
 export function montarPdfPernoite({ data, conteudo }: { data: string; conteudo: ConteudoPernoite }) {
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(10);
+  doc.setFontSize(FONTE);
   let y = TOPO;
 
-  /** Célula que vai da coluna `de` até `ate` (0 = A … 6 = G). Bordas: E D C B (esquerda, direita, cima, baixo). */
-  function celula(de: number, ate: number, altura: number, texto: string, o: Opcoes = {}) {
-    const x0 = X[de]!;
-    const x1 = X[ate + 1]!;
-    if (texto) {
-      doc.setFont('helvetica', o.negrito ? 'bold' : 'normal');
-      const largura = x1 - x0 - 2;
-      const linhas: string[] = doc.splitTextToSize(texto, largura);
-      const alturaLinha = 10 * PT * 1.15;
-      const inicio = y + (altura - linhas.length * alturaLinha) / 2 + alturaLinha * 0.78;
-      linhas.forEach((l, i) => {
-        if (o.alinhamento === 'left') doc.text(l, x0 + 1, inicio + i * alturaLinha);
-        else doc.text(l, (x0 + x1) / 2, inicio + i * alturaLinha, { align: 'center' });
-      });
-    }
-    const b = o.bordas ?? '';
-    doc.setLineWidth(o.espessura ?? FINA);
-    if (b.includes('E')) doc.line(x0, y, x0, y + altura);
-    if (b.includes('D')) doc.line(x1, y, x1, y + altura);
-    if (b.includes('C')) doc.line(x0, y, x1, y);
-    if (b.includes('B')) doc.line(x0, y + altura, x1, y + altura);
+  /** Escreve o texto centralizado na vertical dentro de [x0, x1] × [y, y + altura]. */
+  function texto(x0: number, x1: number, altura: number, conteudoTexto: string, o: Opcoes = {}) {
+    if (!conteudoTexto) return;
+    doc.setFont('helvetica', o.negrito ? 'bold' : 'normal');
+    const linhas = quebrar(conteudoTexto, x1 - x0 - 2);
+    const inicio = y + (altura - linhas.length * ENTRELINHA) / 2 + ENTRELINHA * 0.75;
+    linhas.forEach((l, i) => {
+      if (o.alinhamento === 'left') doc.text(l, x0 + 0.9, inicio + i * ENTRELINHA);
+      else doc.text(l, (x0 + x1) / 2, inicio + i * ENTRELINHA, { align: 'center' });
+    });
   }
-  /** Linha com bordas laterais da moldura (A esquerda, G direita). */
-  function moldura(altura: number) {
-    doc.setLineWidth(FINA);
-    doc.line(X[0]!, y, X[0]!, y + altura);
-    doc.line(X[7]!, y, X[7]!, y + altura);
+  function quebrar(t: string, largura: number): string[] {
+    return doc.splitTextToSize(t, largura) as string[];
   }
-  const alturaPara = (texto: string, colunas: number, minimo: number) => {
+  function horizontal(x0: number, x1: number, yy: number, espessura = FINA) {
+    doc.setLineWidth(espessura);
+    doc.line(x0, yy, x1, yy);
+  }
+  function vertical(x: number, y0: number, y1: number, espessura = FINA) {
+    doc.setLineWidth(espessura);
+    doc.line(x, y0, x, y1);
+  }
+  /** Altura da linha para caber os nomes na coluna larga (mínimo de uma linha da planilha). */
+  function alturaNomes(nomes: string, minimo = LINHA) {
     doc.setFont('helvetica', 'normal');
-    const largura = COL.slice(2, 2 + colunas).reduce((a, b) => a + b, 0) - 2;
-    const n = (doc.splitTextToSize(texto || ' ', largura) as string[]).length;
-    return Math.max(minimo, n * 10 * PT * 1.15 + 1.6);
-  };
-  const H = 14.4 * PT; // altura padrão da linha (14,4 pt)
+    const n = quebrar(nomes || ' ', X[3] - X[2] - 2).length;
+    return Math.max(minimo, n * ENTRELINHA + 2.2);
+  }
 
-  // Cabeçalho: "Visto / Cmt SU" à esquerda e o órgão à direita.
-  const cabecalho = ['MINISTÉRIO DA DEFESA', 'EXERCITO BRASILEIRO', 'COMANDO DE FRONTEIRA RORAIMA/7° BATALHÃO DE INFANTARIA DE SELVA', '(Contigente do Rio Branco/1920)', 'BATALHÃO FORTE SÃO JOAQUIM'];
-  const esquerda = ['', 'Visto', '', '________________', 'Cmt SU'];
-  doc.setLineWidth(FINA);
-  doc.line(X[0]!, y, X[7]!, y);
-  cabecalho.forEach((linha, i) => {
-    moldura(H);
-    celula(0, 0, H, esquerda[i]!, { negrito: true, bordas: i === 0 ? 'B' : '' , espessura: MEDIA });
-    if (i > 0) { doc.setLineWidth(MEDIA); doc.line(X[1]!, y, X[1]!, y + H); }
-    celula(1, 6, H, linha, { negrito: true });
-    y += H;
+  // Cabeçalho: órgão à direita e o quadro "Visto / Cmt SU" à esquerda.
+  const orgao = ['MINISTÉRIO DA DEFESA', 'EXERCITO BRASILEIRO', 'COMANDO DE FRONTEIRA RORAIMA/7° BATALHÃO DE INFANTARIA DE SELVA', '(Contigente do Rio Branco/1920)', 'BATALHÃO FORTE SÃO JOAQUIM'];
+  const visto = ['', 'Visto', '', '______________', 'Cmt SU'];
+  horizontal(X[0], X[4], y);
+  const inicioVisto = y + LINHA;
+  orgao.forEach((linha, i) => {
+    texto(X[0], X[1], LINHA, visto[i]!);
+    texto(X[1], X[4], LINHA, linha, { negrito: true });
+    y += LINHA;
   });
-  doc.setLineWidth(MEDIA);
-  doc.line(X[0]!, y, X[1]!, y);
-  moldura(H);
-  y += H;
+  horizontal(X[0], X[1], inicioVisto, GROSSA);
+  horizontal(X[0], X[1], y, GROSSA);
+  vertical(X[0], inicioVisto, y, GROSSA);
+  vertical(X[1], inicioVisto, y, GROSSA);
+  y += LINHA; // linha em branco antes do título
 
-  // Título.
-  celula(0, 6, H, tituloPernoite(data), { negrito: true, bordas: 'EDB' });
-  y += H;
-  celula(0, 6, 13.5 * PT, 'EM FORMA', { negrito: true, bordas: 'EDCB' });
-  y += 13.5 * PT;
-  for (let c = 0; c < 7; c++) celula(c, c, 13.5 * PT, '', { bordas: 'EDCB' });
-  y += 13.5 * PT;
+  texto(X[0], X[4], LINHA, tituloPernoite(data), { negrito: true });
+  y += LINHA;
+  horizontal(X[0], X[4], y);
 
-  const linhaDados = (rotulo: string, tipo: string, nomes: string, mostrarRotulo = true, alturaMin = H) => {
-    const altura = alturaPara(nomes, 4, alturaMin);
-    if (mostrarRotulo) celula(0, 0, altura, rotulo, { negrito: true, bordas: 'EDCB' });
-    else celula(0, 0, altura, '', { bordas: 'ED' });
-    celula(1, 1, altura, tipo, { negrito: true, bordas: 'EDCB' });
-    celula(2, 5, altura, nomes.toUpperCase(), { alinhamento: 'left', bordas: 'EDCB' });
-    celula(6, 6, altura, String(quantidade(nomes)), { bordas: 'EDCB' });
+  /** Faixa de título de grupo ("EM FORMA", "OUTROS DESTINOS"). */
+  function faixa(t: string) {
+    texto(X[0], X[4], LINHA, t, { negrito: true });
+    y += LINHA;
+    horizontal(X[0], X[4], y);
+  }
+  /** Linha do quadro: rótulo (opcional) | tipo | nomes | quantidade. */
+  function linha(rotulo: string | null, tipo: string, nomes: string, alturaMin = LINHA) {
+    const altura = alturaNomes(nomes, alturaMin);
+    if (rotulo !== null) texto(X[0], X[1], altura, rotulo, { negrito: true });
+    texto(X[1], X[2], altura, tipo, { negrito: true });
+    texto(X[2], X[3], altura, nomes.toUpperCase(), { alinhamento: 'left' });
+    texto(X[3], X[4], altura, String(quantidade(nomes)));
+    for (const x of [X[1], X[2], X[3]]) vertical(x, y, y + altura);
     y += altura;
-  };
+    horizontal(rotulo === null ? X[1] : X[0], X[4], y);
+  }
 
-  for (const l of linhasPernoite.filter(l => l.grupo === 'forma')) linhaDados(l.rotulo, l.tipo, conteudo[l.campo]);
-  celula(0, 6, 15 * PT, 'OUTROS DESTINOS', { negrito: true, bordas: 'EDCB' });
-  y += 15 * PT;
-  for (const l of linhasPernoite.filter(l => l.grupo === 'outros')) linhaDados(l.rotulo, l.tipo, conteudo[l.campo]);
+  faixa('EM FORMA');
+  for (const l of linhasPernoite.filter(l => l.grupo === 'forma')) linha(l.rotulo, l.tipo, conteudo[l.campo]);
+  faixa('OUTROS DESTINOS');
+  for (const l of linhasPernoite.filter(l => l.grupo === 'outros')) linha(l.rotulo, l.tipo, conteudo[l.campo]);
 
-  // Punidos: rótulo único mesclado nas três linhas.
+  // Punidos: rótulo único mesclado nas três linhas (a última, de impedidos, é mais alta como na planilha).
   const punidos = linhasPernoite.filter(l => l.grupo === 'punidos');
   const inicioPunidos = y;
-  const alturas = punidos.map(l => alturaPara(conteudo[l.campo], 4, H));
-  punidos.forEach((l, i) => {
-    const altura = alturas[i]!;
-    celula(1, 1, altura, l.tipo, { negrito: true, bordas: 'EDCB' });
-    celula(2, 5, altura, conteudo[l.campo].toUpperCase(), { alinhamento: 'left', bordas: 'EDCB' });
-    celula(6, 6, altura, String(quantidade(conteudo[l.campo])), { bordas: 'EDCB' });
-    y += altura;
-  });
+  punidos.forEach((l, i) => linha(null, l.tipo, conteudo[l.campo], i === punidos.length - 1 ? LINHA * 2.45 : LINHA));
   const fimPunidos = y;
   y = inicioPunidos;
-  celula(0, 0, fimPunidos - inicioPunidos, 'Punidos', { negrito: true, bordas: 'EDCB' });
+  texto(X[0], X[1], fimPunidos - inicioPunidos, 'Punidos', { negrito: true });
   y = fimPunidos;
+  horizontal(X[0], X[4], y);
 
-  celula(0, 0, 15 * PT, 'Total', { negrito: true, bordas: 'EDCB' });
-  celula(1, 6, 15 * PT, String(totalPernoite(conteudo)), { bordas: 'EDCB' });
-  y += 15 * PT;
-  celula(0, 0, 15 * PT, 'Estado Efetivo', { negrito: true, bordas: 'EDCB' });
-  celula(1, 5, 15 * PT, '', { bordas: 'EDCB' });
-  celula(6, 6, 15 * PT, '', { bordas: 'EDCB' });
-  y += 15 * PT;
-  celula(0, 0, H, 'Soldados EV', { negrito: true, bordas: 'EDCB' });
-  celula(1, 1, H, String(conteudo.soldadosEv), { negrito: true, bordas: 'EDCB' });
-  for (let c = 2; c < 7; c++) celula(c, c, H, '', { bordas: 'EDCB' });
-  y += H;
+  // Total (B..D mesclado) e Estado Efetivo (B..C mesclado, D vazio).
+  texto(X[0], X[1], LINHA, 'Total', { negrito: true });
+  texto(X[1], X[4], LINHA, String(totalPernoite(conteudo)));
+  vertical(X[1], y, y + LINHA);
+  y += LINHA;
+  horizontal(X[0], X[4], y);
+  texto(X[0], X[1], LINHA, 'Estado Efetivo', { negrito: true });
+  vertical(X[1], y, y + LINHA);
+  vertical(X[3], y, y + LINHA);
+  y += LINHA;
+  horizontal(X[0], X[4], y);
 
-  // Data, assinatura do sargenteante.
-  celula(0, 6, 15.8 * PT, dataPernoite(data), { bordas: 'EDCB' });
-  y += 15.8 * PT;
-  moldura(21.8 * PT);
-  y += 21.8 * PT;
-  moldura(H);
-  celula(0, 6, H, conteudo.sargenteanteNome, {});
-  y += H;
-  celula(0, 6, H, conteudo.sargenteanteFuncao, { bordas: 'EDCB' });
-  y += H;
+  // Data e assinatura do sargenteante.
+  texto(X[0], X[4], LINHA, dataPernoite(data));
+  y += LINHA;
+  horizontal(X[0], X[4], y);
+  y += 7.8;
+  texto(X[0], X[4], LINHA, conteudo.sargenteanteNome);
+  y += LINHA;
+  horizontal(X[0], X[4], y);
+  texto(X[0], X[4], 4.2, conteudo.sargenteanteFuncao);
+  y += 4.2;
+  horizontal(X[1], X[4], y);
 
-  // Bloco inferior: visto do Of Dia e recibo do Sgt Dia.
-  const visto = ['VISTO', '', '_________________', 'OF DE DIA BTL'];
+  // Bloco inferior: visto do Of Dia à esquerda, unidade à direita.
+  const inicioOf = y;
+  const esquerda = ['VISTO', '', '______________', 'OF DE DIA BTL'];
   const direita = ['', 'CMA - 12ª RM - 1ª BDA INF SL - C FRON RORAIMA / 7º BIS', '1ª CIA FUZ SL - JAGUAR', ''];
-  visto.forEach((t, i) => {
-    moldura(H);
-    celula(0, 0, H, t, { negrito: i === 0 || i === 3, bordas: i === 3 ? 'CB' : '' });
-    doc.setLineWidth(MEDIA);
-    doc.line(X[1]!, y, X[1]!, y + H);
-    celula(1, 6, H, direita[i]!, { negrito: true });
-    y += H;
+  esquerda.forEach((t, i) => {
+    if (i === 3) horizontal(X[0], X[1], y);
+    texto(X[0], X[1], LINHA, t, { negrito: i === 0 || i === 3 });
+    texto(X[1], X[4], LINHA, direita[i]!, { negrito: true });
+    y += LINHA;
   });
-  // Linhas para anotações (bordas médias, como na planilha).
+  horizontal(X[0], X[1], inicioOf, GROSSA);
+  vertical(X[1], inicioOf, y - LINHA, GROSSA);
+  vertical(X[1], y - LINHA, y);
+  horizontal(X[0], X[1], y);
+  y += LINHA; // linha em branco
+
+  // Quatro linhas pautadas para anotações (bordas grossas, como na planilha).
   for (let i = 0; i < 5; i++) {
-    moldura(15 * PT);
-    doc.setLineWidth(MEDIA);
-    doc.line(X[0]!, y + 15 * PT, X[7]!, y + 15 * PT);
-    y += 15 * PT;
+    horizontal(X[0], X[4], y, GROSSA);
+    if (i < 4) y += 5.3;
   }
-  moldura(H);
-  celula(0, 6, H, `BOA VISTA - RR, _________/_________/${data.slice(0, 4)}.`, { negrito: true });
-  y += H;
-  moldura(H);
-  y += H;
-  moldura(H);
-  celula(0, 6, H, '___________________________________________________', {});
-  y += H;
-  moldura(H);
-  y += H;
-  moldura(H);
-  celula(0, 6, H, 'SGT DE DIA 1ª CIA', { negrito: true, bordas: 'B' });
-  y += H;
+  texto(X[0], X[4], LINHA, `BOA VISTA - RR, _________/_________/${data.slice(0, 4)}.`, { negrito: true });
+  y += LINHA * 2;
+  texto(X[0], X[4], LINHA, '___________________________________________________');
+  y += LINHA * 2;
+  texto(X[0], X[4], LINHA, 'SGT DE DIA 1ª CIA', { negrito: true });
+  y += LINHA * 2;
+  horizontal(X[0], X[4], y);
+
+  // Moldura externa.
+  vertical(X[0], TOPO, y);
+  vertical(X[4], TOPO, y);
 
   return { doc, nomeArquivo: `${nomeArquivoPernoite(data)}.pdf` };
 }

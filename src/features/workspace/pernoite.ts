@@ -113,7 +113,7 @@ export function pernoiteVazio(anterior?: ConteudoPernoite | null): ConteudoPerno
     sgtDia: '', caboDia: '', plantao: '', sargentos: '', cabos: '', soldados: '', presos: '', detidos: '', impedidos: '',
     soldadosEv: anterior?.soldadosEv ?? 15,
     sargenteanteNome: anterior?.sargenteanteNome ?? 'SILVA BISPO - 2º SGT',
-    sargenteanteFuncao: anterior?.sargenteanteFuncao ?? 'Sgte 1ª Cia Fuz Sl',
+    sargenteanteFuncao: anterior?.sargenteanteFuncao ?? 'Resp. Pela Sgte 1ª Cia Fuz Sl',
   };
 }
 
