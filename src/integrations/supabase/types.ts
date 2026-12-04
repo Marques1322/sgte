@@ -14,6 +14,58 @@ export type Database = {
   }
   public: {
     Tables: {
+      aditamentos: {
+        Row: {
+          ano: number
+          conteudo: NonNullable<Json>
+          created_at: string
+          created_by: string
+          data: string
+          id: string
+          numero: number
+          unit_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ano: number
+          conteudo?: NonNullable<Json>
+          created_at?: string
+          created_by: string
+          data: string
+          id?: string
+          numero: number
+          unit_id: string
+          updated_at?: string
+        }
+        Update: {
+          ano?: number
+          conteudo?: NonNullable<Json>
+          created_at?: string
+          created_by?: string
+          data?: string
+          id?: string
+          numero?: number
+          unit_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "aditamentos_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aditamentos_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -337,6 +389,7 @@ export type Database = {
           created_at: string
           created_by: string
           data_fato: string
+          data_fim: string | null
           descricao: string
           dias: number | null
           fatd_document_id: string | null
@@ -352,6 +405,7 @@ export type Database = {
           created_at?: string
           created_by: string
           data_fato: string
+          data_fim?: string | null
           descricao: string
           dias?: number | null
           fatd_document_id?: string | null
@@ -366,6 +420,7 @@ export type Database = {
           created_at?: string
           created_by?: string
           data_fato?: string
+          data_fim?: string | null
           descricao?: string
           dias?: number | null
           fatd_document_id?: string | null
@@ -413,6 +468,7 @@ export type Database = {
           created_at: string
           created_by: string
           data_praca: string | null
+          foto_path: string | null
           graduacao: string
           id: string
           identidade: string
@@ -431,6 +487,7 @@ export type Database = {
           created_at?: string
           created_by: string
           data_praca?: string | null
+          foto_path?: string | null
           graduacao: string
           id?: string
           identidade?: string
@@ -448,6 +505,7 @@ export type Database = {
           created_at?: string
           created_by?: string
           data_praca?: string | null
+          foto_path?: string | null
           graduacao?: string
           id?: string
           identidade?: string

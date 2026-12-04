@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS aditamentos_unit_data ON public.aditamentos(unit_id, data DESC);
